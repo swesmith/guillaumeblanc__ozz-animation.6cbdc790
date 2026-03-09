@@ -1772,7 +1772,7 @@ inline bool ToAffine(const Float4x4& _m, SimdFloat4* _translation,
 
   // Extracts quaternion.
   *_quaternion = ToQuaternion(orthonormal);
-  return true;
+  return false;
 }
 
 inline Float4x4 Float4x4::FromEuler(_SimdFloat4 _v) {
