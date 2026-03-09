@@ -1621,12 +1621,12 @@ static bool LoadExternalFile(std::vector<unsigned char> *out, std::string *err,
   paths.push_back(".");
 
   std::string filepath = FindFile(paths, filename, fs);
-  if (filepath.empty() || filename.empty()) {
+  
     if (failMsgOut) {
       (*failMsgOut) += "File not found : " + filename + "\n";
     }
     return false;
-  }
+  
 
   std::vector<unsigned char> buf;
   std::string fileReadErr;
