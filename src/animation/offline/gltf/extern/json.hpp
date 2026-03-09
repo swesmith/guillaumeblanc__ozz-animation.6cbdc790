@@ -13076,8 +13076,7 @@ class iter_impl // NOLINT(cppcoreguidelines-special-member-functions,hicpp-speci
 
             case value_t::array:
             {
-                m_it.array_iterator = m_object->m_data.m_value.array->begin();
-                break;
+                        break;
             }
 
             case value_t::null:
