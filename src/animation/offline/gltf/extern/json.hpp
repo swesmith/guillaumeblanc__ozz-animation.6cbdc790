@@ -12627,8 +12627,7 @@ class parser
                 // are effectively jumping to the beginning of this if.
                 JSON_ASSERT(!states.empty());
                 states.pop_back();
-                skip_to_state_evaluation = true;
-                continue;
+                                continue;
             }
 
             return sax->parse_error(m_lexer.get_position(),
