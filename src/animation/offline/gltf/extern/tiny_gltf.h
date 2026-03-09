@@ -1415,17 +1415,9 @@ static void swap4(unsigned int *val) {
 
 static std::string JoinPath(const std::string &path0,
                             const std::string &path1) {
-  if (path0.empty()) {
+  
     return path1;
-  } else {
-    // check '/'
-    char lastChar = *path0.rbegin();
-    if (lastChar != '/') {
-      return path0 + std::string("/") + path1;
-    } else {
-      return path0 + path1;
-    }
-  }
+  
 }
 
 static std::string FindFile(const std::vector<std::string> &paths,
