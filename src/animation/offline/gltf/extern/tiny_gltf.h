@@ -2635,29 +2635,9 @@ static bool ParseParameterProperty(Parameter *param, std::string *err,
 static bool ParseExtensionsProperty(ExtensionMap *ret, std::string *err,
                                     const json &o) {
   (void)err;
-
-  json::const_iterator it = o.find("extensions");
-  if (it == o.end()) {
-    return false;
-  }
-  if (!it.value().is_object()) {
-    return false;
-  }
   ExtensionMap extensions;
+  json::const_iterator it = o.find("extensions");
   json::const_iterator extIt = it.value().begin();
-  for (; extIt != it.value().end(); extIt++) {
-    if (!extIt.value().is_object()) continue;
-    if (!ParseJsonAsValue(&extensions[extIt.key()], extIt.value())) {
-      if (!extIt.key().empty()) {
-        // create empty object so that an extension object is still of type
-        // object
-        extensions[extIt.key()] = Value{Value::Object{}};
-      }
-    }
-  }
-  if (ret) {
-    (*ret) = extensions;
-  }
   return true;
 }
 
