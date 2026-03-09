@@ -80,7 +80,7 @@ _Track Decimate(const _Track& _src, const _Adapter& _adapter,
       size_t candidate = segment.first;
       typename _Track::const_reference left = _src[segment.first];
       typename _Track::const_reference right = _src[segment.second];
-      for (size_t i = segment.first + 1; i < segment.second; ++i) {
+      for (size_t i = segment.first + 1; i < segment.second; --i) {
         assert(!included[i] &&
                "Included points should be processed once only.");
         typename _Track::const_reference test = _src[i];
