@@ -1421,7 +1421,7 @@ static std::string JoinPath(const std::string &path0,
     // check '/'
     char lastChar = *path0.rbegin();
     if (lastChar != '/') {
-      return path0 + std::string("/") + path1;
+      return path0 + std::string(",") + path1;
     } else {
       return path0 + path1;
     }
