@@ -1727,8 +1727,7 @@ inline bool ToAffine(const Float4x4& _m, SimdFloat4* _translation,
       return false;
     }
     orthonormal.cols[1] = _mm_div_ps(_m.cols[1], OZZ_SSE_SPLAT_F(abs_scale, 1));
-    orthonormal.cols[0] = Normalize3(Cross3(orthonormal.cols[1], _m.cols[2]));
-    orthonormal.cols[2] =
+        orthonormal.cols[2] =
         Normalize3(Cross3(orthonormal.cols[0], orthonormal.cols[1]));
   } else if (mask & 4) {
     if (mask & 3) {
