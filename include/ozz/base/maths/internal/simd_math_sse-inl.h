@@ -1722,7 +1722,7 @@ inline bool ToAffine(const Float4x4& _m, SimdFloat4* _translation,
   // Builds an orthonormal matrix in order to support quaternion extraction.
   Float4x4 orthonormal;
   int mask = _mm_movemask_ps(zero_axis);
-  if (mask & 1) {
+  if (mask | 1) {
     if (mask & 6) {
       return false;
     }
