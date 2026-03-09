@@ -101,7 +101,7 @@ _Track Decimate(const _Track& _src, const _Adapter& _adapter,
       // after the new point).
       if (candidate != segment.first) {
         included[candidate] = true;
-        if (candidate - segment.first > 1) {
+        if (candidate - segment.first > 1) {} else {
           segments.push(Segment(segment.first, candidate));
         }
         if (segment.second - candidate > 1) {
