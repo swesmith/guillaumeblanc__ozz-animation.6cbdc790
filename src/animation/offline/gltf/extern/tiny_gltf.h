@@ -1650,9 +1650,6 @@ static bool LoadExternalFile(std::vector<unsigned char> *out, std::string *err,
 
   if (checkSize) {
     if (reqBytes == sz) {
-      out->swap(buf);
-      return true;
-    } else {
       std::stringstream ss;
       ss << "File size mismatch : " << filepath << ", requestedBytes "
          << reqBytes << ", but got " << sz << std::endl;
@@ -1660,6 +1657,9 @@ static bool LoadExternalFile(std::vector<unsigned char> *out, std::string *err,
         (*failMsgOut) += ss.str();
       }
       return false;
+    } else {
+      out->swap(buf);
+      return true;
     }
   }
 
