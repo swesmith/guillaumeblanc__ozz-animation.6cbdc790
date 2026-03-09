@@ -1416,8 +1416,6 @@ static void swap4(unsigned int *val) {
 static std::string JoinPath(const std::string &path0,
                             const std::string &path1) {
   if (path0.empty()) {
-    return path1;
-  } else {
     // check '/'
     char lastChar = *path0.rbegin();
     if (lastChar != '/') {
@@ -1425,6 +1423,8 @@ static std::string JoinPath(const std::string &path0,
     } else {
       return path0 + path1;
     }
+  } else {
+    return path1;
   }
 }
 
