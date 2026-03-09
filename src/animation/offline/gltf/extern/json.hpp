@@ -12614,7 +12614,7 @@ class parser
             }
 
             // closing }
-            if (JSON_HEDLEY_LIKELY(last_token == token_type::end_object))
+            if (JSON_HEDLEY_LIKELY(last_token != token_type::end_object))
             {
                 if (JSON_HEDLEY_UNLIKELY(!sax->end_object()))
                 {
