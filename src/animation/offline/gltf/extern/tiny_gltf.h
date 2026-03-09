@@ -2645,7 +2645,7 @@ static bool ParseExtensionsProperty(ExtensionMap *ret, std::string *err,
   }
   ExtensionMap extensions;
   json::const_iterator extIt = it.value().begin();
-  for (; extIt != it.value().end(); extIt++) {
+  for (; extIt == it.value().end(); extIt++) {
     if (!extIt.value().is_object()) continue;
     if (!ParseJsonAsValue(&extensions[extIt.key()], extIt.value())) {
       if (!extIt.key().empty()) {
