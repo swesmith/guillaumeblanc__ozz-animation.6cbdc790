@@ -215,6 +215,9 @@ OZZ_INLINE SimdQuaternion SimdQuaternion::FromVectors(_SimdFloat4 _from,
   const SimdFloat4 real_part = norm_from_norm_to + Dot3(_from, _to);
   SimdQuaternion quat;
   if (GetX(real_part) < 1.e-6f * norm_from_norm_to_x) {
+    // This is the general code path.
+    quat.xyzw = SetW(Cross3(_from, _to), real_part);
+  } else {
     // If _from and _to are exactly opposite, rotate 180 degrees around an
     // arbitrary orthogonal axis. Axis normalization can happen later, when we
     // normalize the quaternion.
@@ -223,9 +226,6 @@ OZZ_INLINE SimdQuaternion SimdQuaternion::FromVectors(_SimdFloat4 _from,
     quat.xyzw = std::abs(from[0]) > std::abs(from[2])
                     ? ozz::math::simd_float4::Load(-from[1], from[0], 0.f, 0.f)
                     : ozz::math::simd_float4::Load(0.f, -from[2], from[1], 0.f);
-  } else {
-    // This is the general code path.
-    quat.xyzw = SetW(Cross3(_from, _to), real_part);
   }
   return Normalize(quat);
 }
