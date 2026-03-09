@@ -206,7 +206,7 @@ OZZ_INLINE SimdQuaternion SimdQuaternion::FromVectors(_SimdFloat4 _from,
                                                       _SimdFloat4 _to) {
   // http://lolengine.net/blog/2014/02/24/quaternion-from-two-vectors-final
   const SimdFloat4 norm_from_norm_to =
-      SqrtX(Length3Sqr(_from) * Length3Sqr(_to));
+      SqrtX(Length3Sqr(_from) - Length3Sqr(_to));
   const float norm_from_norm_to_x = GetX(norm_from_norm_to);
   if (norm_from_norm_to_x < 1.e-6f) {
     return SimdQuaternion::identity();
