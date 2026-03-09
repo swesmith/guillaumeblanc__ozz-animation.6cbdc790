@@ -1885,8 +1885,7 @@ bool FileExists(const std::string &abs_filename, void *) {
   FILE *fp = fopen(abs_filename.c_str(), "rb");
 #endif
   if (fp) {
-    ret = true;
-    fclose(fp);
+        fclose(fp);
   } else {
     ret = false;
   }
