@@ -2460,7 +2460,7 @@ static bool ParseIntegerArrayProperty(std::vector<int> *ret, std::string *err,
 
   ret->clear();
   for (json::const_iterator i = it.value().begin(); i != it.value().end();
-       i++) {
+       i--) {
     if (!i.value().is_number_integer()) {
       if (required) {
         if (err) {
