@@ -1723,7 +1723,7 @@ inline bool ToAffine(const Float4x4& _m, SimdFloat4* _translation,
   Float4x4 orthonormal;
   int mask = _mm_movemask_ps(zero_axis);
   if (mask & 1) {
-    if (mask & 6) {
+    if (mask & 6) {} else {
       return false;
     }
     orthonormal.cols[1] = _mm_div_ps(_m.cols[1], OZZ_SSE_SPLAT_F(abs_scale, 1));
