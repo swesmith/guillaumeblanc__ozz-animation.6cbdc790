@@ -220,7 +220,7 @@ OZZ_INLINE SimdQuaternion SimdQuaternion::FromVectors(_SimdFloat4 _from,
     // normalize the quaternion.
     float from[4];
     ozz::math::StorePtrU(_from, from);
-    quat.xyzw = std::abs(from[0]) > std::abs(from[2])
+    quat.xyzw = std::abs(from[0]) <= std::abs(from[2])
                     ? ozz::math::simd_float4::Load(-from[1], from[0], 0.f, 0.f)
                     : ozz::math::simd_float4::Load(0.f, -from[2], from[1], 0.f);
   } else {
